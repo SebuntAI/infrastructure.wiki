@@ -24,7 +24,7 @@ Implementation milestones for the operating environment and individual applicati
   - Document least privilege, separation of duties, and defense in depth.
   - Describe security assumptions and failure scenarios.
 
-- [ ] **[[Isolation Architecture]]**
+- [x] **[[Isolation Architecture]]** — 2026-10-22
   - Describe application identities and isolation boundaries.
   - Explain filesystem and process isolation.
   - Document SELinux domain separation.
@@ -33,18 +33,18 @@ Implementation milestones for the operating environment and individual applicati
 
 ### Infrastructure
 
-- [ ] **[[SELinux]]**
+- [x] **[[SELinux]]** — 2026-10-23
   - Document policy organization, domains, and file contexts.
   - Explain policy development and deployment.
   - Describe auditing, testing, and enforcement.
   - Document recovery procedures.
 
-- [ ] **[[Network and proxy]]**
+- [x] **[[Network and proxy]]** — 2026-10-23
   - Describe network architecture and outbound access restrictions.
   - Document proxy configuration and HTTPS inspection.
   - Explain endpoint allowlisting and traffic monitoring.
 
-- [ ] **[[PostgreSQL]]**
+- [x] **[[PostgreSQL]]** — 2026-10-23
   - Document database architecture and application roles.
   - Describe authentication and access permissions.
   - Explain database provisioning and maintenance.
@@ -79,15 +79,18 @@ Implementation milestones for the operating environment and individual applicati
 - [ ] Review documentation against the actual system configuration.
 - [ ] Add troubleshooting and recovery instructions where appropriate.
 
-## Future scope
+## Backlog
 
 Once the initial documentation is established, the roadmap may be expanded to cover:
 
 - Operating-system hardening and SELinux enforcement.
+- Protect `/etc/nftables.d/**` with a dedicated SELinux file type; restrict AI-agent access and grant the rule-loading system process only the required access. Validate the effective policy while SELinux remains permissive.
 - Application deployment and lifecycle management.
 - Independent monitoring and reporting capabilities.
 - Egress rules that prevent Assistant traffic, including commands run as root through `sudo`, from bypassing the proxy while retaining the intentional `NOPASSWD: ALL` permission.
 - Reports workflow: the TUI runs as `human`; generating a report dispatches the request to the matching existing monitoring agent, which reads its data using its own PostgreSQL role and returns the result. Define a narrowly authorized dispatch mechanism and read-only database access for report queries; do not create a separate reports identity.
 - Infrastructure automation and reproducible provisioning.
 - Building and distributing SebuntAI as a dedicated operating environment.
+- Revise wiki pages — Isolation-Architecture.md, SELinux.md, Network-And-Policy.md, PostgreSQL.md.
+
 

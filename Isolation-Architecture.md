@@ -138,7 +138,7 @@ Tux is a separate application with its own source, runtime, Unix account, and SE
 
 ## Network boundaries
 
-The active `sebuntu-ai-egress.service` loads the nftables rules in `/etc/nftables.d/sebuntu-ai-egress.nft`. For the AI Unix UIDs, the rules allow local PostgreSQL on port `5432` and Ollama on port `11434`; Assistant processes may also connect to the local proxy on `127.0.0.1:3128`. The proxy runs as the separate `mitmproxy` identity and can reach public HTTP/HTTPS destinations; there is no domain allow-list at this stage. Its method policy permits `GET` and `HEAD` by default and rejects other methods, with narrow `POST` path exceptions for the ChatGPT/Codex response, guardian, MCP, and OpenAI OAuth endpoints.
+The active `sebuntai-egress.service` loads the nftables rules in `/etc/nftables.d/sebuntai-egress.nft`. For the AI Unix UIDs, the rules allow local PostgreSQL on port `5432` and Ollama on port `11434`; Assistant processes may also connect to the local proxy on `127.0.0.1:3128`. The proxy runs as the separate `mitmproxy` identity and can reach public HTTP/HTTPS destinations; there is no domain allow-list at this stage. Its method policy permits `GET` and `HEAD` by default and rejects other methods, with narrow `POST` path exceptions for the ChatGPT/Codex response, guardian, MCP, and OpenAI OAuth endpoints.
 
 This egress policy matches Unix UIDs. A command run by Assistant through sudo runs with a different UID (typically root), which is not covered by the AI-UID reject rules. Since Assistant has unrestricted sudo and SELinux is permissive, UID-based nftables rules do not currently guarantee that all of its Internet traffic traverses the proxy. This bypass must be addressed before claiming complete egress confinement.
 
@@ -168,7 +168,7 @@ ps -eZ
 namei -l /home/human/.local/state/memory/assistant/codex-home/assistant-memory/short-term.json
 sudo -u postgres psql -l
 journalctl -u assistant-app-server.service --since today
-sudo nft list table inet sebuntu_ai_egress
+sudo nft list table inet sebuntai_egress
 ```
 
 The host currently has distinct Unix application accounts, PostgreSQL roles and databases, service units, SELinux mappings/domains, application-specific short-term memory directories, and UID-based egress rules. Assistant's unrestricted passwordless sudo is intentional. Current isolation gaps include permissive SELinux, an egress bypass for commands running as root, and reports using the human database role.
