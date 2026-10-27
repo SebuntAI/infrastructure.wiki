@@ -49,7 +49,7 @@ Implementation milestones for the operating environment and individual applicati
   - Describe authentication and access permissions.
   - Explain database provisioning and maintenance.
 
-- [ ] **[[System services]]**
+- [x] **[[System services]]** — 2026-10-25
   - Document systemd service organization.
   - Describe application execution identities and dependencies.
   - Explain service management and restart policies.
